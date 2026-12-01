@@ -10,7 +10,7 @@ body {
 header { 
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-content: center;
     justify-content: space-around;
     align-items: center;
@@ -26,12 +26,12 @@ header {
 }
 
 #nomemenu > h3 { 
-  background: linear-gradient(90deg, #5EF2C8, #9D49F2);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  display: inline-block;
+    background: linear-gradient(90deg, #5EF2C8, #9D49F2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block;
 }
 
 #menu {
@@ -40,7 +40,9 @@ header {
     font-style: normal;
     display: flex;
     flex-direction: row;
-    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;  
 }
 
 #menu > a { 
@@ -53,20 +55,25 @@ header {
 }
 
 main { 
-    height: 92.6vh;
-    width: 100vw;
+    min-height: 92.7vh;
+    width: 100%;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap-reverse;
     align-content: center;
     justify-content: center;
     align-items: center;
+    gap: 30px;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 #primeiro { 
     color: #5EF2C8;
     margin-bottom: 5px;
 }
+
+
 
 #apresentacao > h1 { 
     font-family: "Poppins", sans-serif;
@@ -136,4 +143,79 @@ button {
 #experiences > #exp { 
     color: white;
     margin-top: 1px;
+}
+
+#foto {
+    flex: 1 1 300px;
+    max-width: 500px;
+    min-width: 0;
+}
+
+#foto > img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 600px) {
+
+    #nomemenu { 
+        font-size: 12px;
+    }
+
+    #menu { 
+        font-size: 12px;
+        gap: 16px;
+    }
+
+    main {
+        flex-direction: column-reverse;
+        gap: 0px;
+        justify-content: flex-end;
+        
+    }
+
+    #foto {
+        width: 100%;
+        max-width: 350px;
+        max-height: 330px;
+        
+    }
+
+    #apresentacao {
+        width: 100%;
+        
+    }
+
+    .texto {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    #apresentacao > h1 {
+        font-size: 30px;
+    }
+
+    #apresentacao > h2 { 
+        font-size: 18px;
+    }
+
+    button { 
+        font-size: 11px;
+        width: 120px;
+    }
+
+    #experiences { 
+        width: 210px;
+    }
+
+    #experiences > #num { 
+        font-size: 15px;
+    }
+
+    #experiences > #exp { 
+        font-size: 15px;
+    }
+    
 }
