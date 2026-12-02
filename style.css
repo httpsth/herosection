@@ -144,6 +144,7 @@ button {
     box-shadow: 0px 0px 10px #5EF2C8;
     margin-top: 20px;
     margin-bottom: 20px;
+    cursor: pointer;
 }
 
 #experiences { 
@@ -234,7 +235,7 @@ button {
         flex-direction: column-reverse;
         gap: 0px;
         justify-content: flex-end;
-        height: 94vh;
+        height: 94.2vh;
         
     }
 
