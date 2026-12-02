@@ -17,21 +17,21 @@ header {
 }
 
 #nomemenu { 
+    display: flex;
     font-family: "Poppins", sans-serif;
     font-weight: 700;
     font-style: normal;
     font-size: 16px;
-    display: flex;
     flex-direction: row;
 }
 
 #nomemenu > h3 { 
+    display: inline-block;
     background: linear-gradient(90deg, #5EF2C8, #9D49F2);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    display: inline-block;
 }
 
 #menu {
@@ -59,11 +59,9 @@ header {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     width: 44px;
     height: 44px;
     padding: 8px;
-
     background: transparent;
     border: none;
     border-radius: 6px;
@@ -181,7 +179,7 @@ button {
     display: block;
 }
 
-@media (max-width: 735px) {
+@media screen and (max-width: 735px) {
 
     header {
         position: relative;
