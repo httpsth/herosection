@@ -54,6 +54,28 @@ header {
     color: #5EF2C8;
 }
 
+.menu-toggle {
+    color: white;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    box-shadow: none;
+    margin: 0;
+    display: none;
+}
+
+.svg-inline--fa { 
+    height: 2em;
+}
+
 main { 
     min-height: 92.7vh;
     width: 100%;
@@ -158,21 +180,61 @@ button {
     display: block;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 735px) {
+
+    header {
+        position: relative;
+        justify-content: space-between;
+        padding: 0px 20px;
+    }
 
     #nomemenu { 
         font-size: 12px;
     }
 
-    #menu { 
-        font-size: 12px;
-        gap: 16px;
+    #menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 20px;
+
+        flex-direction: column;
+        gap: 0;
+
+        width: 200px;
+        padding: 10px;
+
+        background-color: #162840;
+        border: 1px solid #5EF2C8;
+        border-radius: 8px;
+        z-index: 1000;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    #menu.ativo {
+        display: flex;
+    }
+
+    #menu a {
+        padding: 12px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #menu a:hover {
+        color: #5EF2C8;
+        background-color: #234459;
+        border-radius: 5px;
     }
 
     main {
         flex-direction: column-reverse;
         gap: 0px;
         justify-content: flex-end;
+        height: 94vh;
         
     }
 
@@ -217,5 +279,5 @@ button {
     #experiences > #exp { 
         font-size: 15px;
     }
-    
+
 }

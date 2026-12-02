@@ -16,15 +16,22 @@
         <div id="nomemenu">
             <h3>Thiago Martins</h3>
         </div>
-        
-        <div id="menu">
-            <a href="#"><p>About</p></a>
-            <a href="#"><p>Technologies</p></a>
-            <a href="#"><p>Experience</p></a>
-            <a href="#"><p>Education</p></a>
-            <a href="#"><p>Testimonials</p></a>
-            <a href="#"><p>Contact</p></a>
-        </div>
+
+        <nav id="menu">
+            <a href="#">About</a>
+            <a href="#">Technologies</a>
+            <a href="#">Experience</a>
+            <a href="#">Education</a>
+            <a href="#">Testimonials</a>
+            <a href="#">Contact</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="menu">
+                <i class="fa-solid fa-bars"></i>
+        </button>
     </header>
 
     <main>
@@ -53,4 +60,32 @@
         </div>
     </main>
 </body>
+
+<script>
+    const menuToggle = document.querySelector('#menuToggle');
+    const menu = document.querySelector('#menu');
+
+    menuToggle.addEventListener('click', () => {
+
+        menu.classList.toggle('ativo');
+
+        const aberto = menu.classList.contains('ativo');
+
+        menuToggle.setAttribute('aria-expanded', aberto);
+        menuToggle.setAttribute(
+            'aria-label',
+            aberto ? 'Fechar menu' : 'Abrir menu'
+        );
+    });
+
+    // Fecha o menu após clicar em um link
+
+    menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.remove('ativo');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Abrir menu');
+        });
+    });
+</script>
 </html>
