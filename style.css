@@ -1,5 +1,9 @@
 @charset "UTF-8";
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body { 
     background-image: linear-gradient(#162840, #234459);
     padding: 0;
@@ -231,17 +235,19 @@ button {
 
     main {
         flex-direction: column-reverse;
-        gap: 0px;
+        flex-wrap: nowrap;          /* <- impede a quebra em duas colunas */
         justify-content: flex-end;
-        height: 94.2vh;
-        
+        gap: 0;
+        height: auto;               /* <- remove a altura fixa */
+        min-height: 100vh;          /* fallback */
+        min-height: 100svh;         /* <- altura correta no Safari mobile */
     }
 
     #foto {
+        flex: none;                 /* <- evita o flex-basis: 300px virar altura */
         width: 100%;
         max-width: 350px;
-        max-height: 330px;
-        
+        max-height: none;
     }
 
     #apresentacao {
