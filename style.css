@@ -4,11 +4,21 @@
     box-sizing: border-box;
 }
 
-body { 
+html {
+    min-height: 100%;
+    background-color: #234459;                      /* cor final do gradiente, como fallback */
     background-image: linear-gradient(#162840, #234459);
-    padding: 0;
+    background-repeat: no-repeat;
+}
+
+body {
     margin: 0;
-    box-sizing: border-box;
+    padding: 0;
+    min-height: 100vh;                              /* fallback */
+    min-height: 100dvh;                             /* acompanha as barras do Safari */
+    display: flex;
+    flex-direction: column;
+    background: transparent;                        /* o fundo agora vem do html */
 }
 
 header { 
@@ -79,7 +89,7 @@ header {
 }
 
 main { 
-    min-height: 92.7vh;
+    flex: 1; 
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -235,12 +245,10 @@ button {
 
     main {
         flex-direction: column-reverse;
-        flex-wrap: nowrap;          /* <- impede a quebra em duas colunas */
+        flex-wrap: nowrap;
         justify-content: flex-end;
         gap: 0;
-        height: auto;               /* <- remove a altura fixa */
-        min-height: 100vh;          /* fallback */
-        min-height: 100svh;         /* <- altura correta no Safari mobile */
+        /* remova height e min-height daqui */
     }
 
     #foto {
